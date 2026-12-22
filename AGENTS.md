@@ -31,6 +31,16 @@
         "value": 5,
         "units": "%"
         }
+      },
+      {
+      "timestamp": "2026-12-22T11:10:00",
+      "name": "@deepseek-ai/dsh",
+      "version": "0.2.2-rc.5",
+      "model": "deepseek-v4.1-flash-1017",
+      "contribution": {
+        "value": 5,
+        "units": "%"
+        }
       }
     ]
 -->
@@ -111,10 +121,11 @@ make the same change in the other two projects.
 ## API surface
 
 The web-service API (OpenAPI 3.1.0) exposes the following paths. Each endpoint
-accepts and returns JSON, XML, and YAML content:
+accepts and returns JSON, XML, and YAML content. Error responses are always RFC
+9457 `application/problem+json` problem details documents.
 
 * `POST /requests` - Submit an execution request; either redirects (303) to the created offer-set or returns the `OfferSetResponse` (200).
-* `POST /direct` - Submit a direct execution request that skips the offer process; redirects (303) to the created session or returns an `AbstractExecutionSession` (200).
+* `POST /direct` - Submit a direct execution request that skips the offer process; redirects (303) to the created session or returns an `AbstractExecutionSession` (200). A rejected request returns `400` `ProblemDetails` with type `urn:ivoa:calycopis:error:execution-rejected` and the failed session's diagnostics in the `messages` extension member.
 * `GET /offersets/{uuid}` - Retrieve an offer-set.
 * `GET /sessions/{uuid}` - Retrieve an execution session.
 * `POST /sessions/{uuid}` - Update an execution session (e.g. change phase via an `AbstractUpdate`).
@@ -148,11 +159,11 @@ source bin/versions.sh config.yaml
 
 With the current `config.yaml` this sets:
 
-* `CALYCOPIS_OPENAPI_SCHEMA_VERSION` - the schema version (`1.0.7`)
+* `CALYCOPIS_OPENAPI_SCHEMA_VERSION` - the schema version (`1.0.10`)
 * `CALYCOPIS_OPENAPI_SCHEMA_PATH` - the schema path (`v1.0`)
-* `CALYCOPIS_OPENAPI_SCHEMA_FILE` - the merged schema filename (`execution-broker-1.0.7.yaml`)
-* `CALYCOPIS_OPENAPI_SPRING_VERSION` - the Java package version (`1.0.7-SNAPSHOT`)
-* `CALYCOPIS_OPENAPI_PYTHON_VERSION` - the Python package version (`1.0.7.dev5`)
+* `CALYCOPIS_OPENAPI_SCHEMA_FILE` - the merged schema filename (`execution-broker-1.0.10.yaml`)
+* `CALYCOPIS_OPENAPI_SPRING_VERSION` - the Java package version (`1.0.10-SNAPSHOT`)
+* `CALYCOPIS_OPENAPI_PYTHON_VERSION` - the Python package version (`1.0.10.dev0`)
 
 When run inside a GitHub Actions job it also writes these values to `GITHUB_ENV`.
 
@@ -170,7 +181,7 @@ This is equivalent to:
 ```
 python isobeon/schema-processor.py \
     schema/v1.0/execution-broker.yaml \
-    /tmp/execution-broker-1.0.7.yaml
+    /tmp/execution-broker-1.0.10.yaml
 ```
 
 ### Step 4: Build and install the Java Spring server package
@@ -191,8 +202,8 @@ This is equivalent to:
 ```
 pushd codegen/java/spring/
 ./mvnw \
-    -Drevision=1.0.7-SNAPSHOT \
-    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.7.yaml \
+    -Drevision=1.0.10-SNAPSHOT \
+    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.10.yaml \
     clean install
 popd
 ```
@@ -214,8 +225,8 @@ This is equivalent to:
 ```
 pushd codegen/java/client/
 ./mvnw \
-    -Drevision=1.0.7-SNAPSHOT \
-    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.7.yaml \
+    -Drevision=1.0.10-SNAPSHOT \
+    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.10.yaml \
     clean install
 popd
 ```
@@ -235,8 +246,8 @@ This is equivalent to:
 ```
 pushd codegen/python/client/
 ./mvnw \
-    -Drevision=1.0.7.dev5 \
-    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.7.yaml \
+    -Drevision=1.0.10.dev0 \
+    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.10.yaml \
     clean generate-sources
 popd
 
@@ -275,9 +286,9 @@ pip install codegen/python/client/target/dist/*.whl
 
 All versions are defined explicitly in `config.yaml`:
 
-* `openapi.schema.version` - the OpenAPI schema version (currently `1.0.7`).
-* `openapi.spring.version` - the Java Spring and Java client package version (currently `1.0.7-SNAPSHOT`).
-* `openapi.python.version` - the Python client package version (currently `1.0.7.dev5`).
+* `openapi.schema.version` - the OpenAPI schema version (currently `1.0.10`).
+* `openapi.spring.version` - the Java Spring and Java client package version (currently `1.0.10-SNAPSHOT`).
+* `openapi.python.version` - the Python client package version (currently `1.0.10.dev0`).
 
 `bin/versions.sh config.yaml` reads the file and exports the corresponding
 environment variables (`CALYCOPIS_OPENAPI_SCHEMA_VERSION`,
@@ -289,7 +300,7 @@ GitHub Actions job it also writes the values to `GITHUB_ENV`.
 
 The version is applied to:
 
-* The processed schema output filename (`execution-broker-1.0.7.yaml`)
+* The processed schema output filename (`execution-broker-1.0.10.yaml`)
 * The Maven builds via `-Drevision=...` (all three POMs)
 * The generated Python package (`packageVersion` in the POM `configOptions`)
 

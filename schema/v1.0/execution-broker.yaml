@@ -28,6 +28,16 @@
 #       "value": 30,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "timestamp": "2026-12-22T11:10:00",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 5,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -147,22 +157,12 @@ paths:
                 $ref: './components.yaml#/components/schemas/AbstractExecutionSession'
         "400":
           description: >-
-            400 Bad Request - The request was rejected, returning a
-            FailedExecutionResponse with details of why the request was
-            rejected. By default the failed execution is returned as an
-            AbstractExecutionSession. When the broker's RFC 9457 evaluation
-            flag is enabled, the response is an RFC 9457 problem details
-            document instead.
+            400 Bad Request - The request was rejected. The response is an
+            RFC 9457 problem details document with type
+            `urn:ivoa:calycopis:error:execution-rejected`. The failed
+            session's diagnostics are carried in the `messages` extension
+            member.
           content:
-            application/json:
-              schema:
-                $ref: './components.yaml#/components/schemas/AbstractExecutionSession'
-            application/xml:
-              schema:
-                $ref: './components.yaml#/components/schemas/AbstractExecutionSession'
-            application/yaml:
-              schema:
-                $ref: './components.yaml#/components/schemas/AbstractExecutionSession'
             application/problem+json:
               schema:
                 $ref: './components.yaml#/components/schemas/ProblemDetails'
