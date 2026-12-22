@@ -1,7 +1,7 @@
 #
 # <meta:header>
 #   <meta:licence>
-#     Copyright (c) 2025, Manchester University (http://www.manchester.ac.uk/)
+#     Copyright (c) 2026, Manchester University (http://www.manchester.ac.uk/)
 #
 #     This work is made available under the Creative Commons
 #     Attribution-ShareAlike 4.0 International licence.
@@ -16,6 +16,16 @@
 #     "name": "ChatGPT",
 #     "contribution": {
 #       "value": 5,
+#       "units": "%"
+#       }
+#     },
+#     {
+#     "interval": "2026-12-22T15:39:25/2026-12-22T15:44:25",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 2,
 #       "units": "%"
 #       }
 #     }
@@ -44,13 +54,13 @@ components:
       title: SkaoDataResource
       description: >-
         Metadata describing a SKAO data resource in the data lake.
-        SkaoDataResource extends AbstractDataResource directly (as a sibling of
+        SkaoDataResource extends IvoaAbstractDataResource directly (as a sibling of
         IvoaDataResource) rather than extending IvoaDataResource, to avoid a
         recursive discriminator bug in the OpenAPI Python code generator.
         The IvoaDataResourceBlock is included explicitly to preserve the same
         JSON shape as if SkaoDataResource were a child of IvoaDataResource.
       allOf:
-        - $ref: '../../components.yaml#/components/schemas/AbstractDataResource'
+        - $ref: '../../components.yaml#/components/schemas/IvoaAbstractDataResource'
         - type: object
           properties:
             ivoa:

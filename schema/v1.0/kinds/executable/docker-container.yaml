@@ -28,6 +28,16 @@
 #       "value": 20,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-22T15:39:25/2026-12-22T15:43:12",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 11,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -49,20 +59,20 @@ info:
 components:
   schemas:
 
-    DockerContainer:
+    IvoaDockerContainer:
       type: object
-      title: DockerContainer
+      title: IvoaDockerContainer
       description: >-
         Details for a Docker or OCI container executable.
         See https://opencontainers.org/
       allOf:
-        - $ref: '../../components.yaml#/components/schemas/AbstractExecutable'
+        - $ref: '../../components.yaml#/components/schemas/IvoaAbstractExecutable'
         - type: object
           properties:
             image:
               description: >-
                 Details of the container image.
-              $ref: '#/components/schemas/DockerImageSpec'
+              $ref: '#/components/schemas/IvoaDockerImageSpec'
             privileged:
               type: boolean
               default: false
@@ -83,22 +93,22 @@ components:
             environment:
               description: >-
                 A name => value map of environment variables to pass to the container.
-              $ref: '../../utils.yaml#/components/schemas/NameValueMap'
+              $ref: '../../utils.yaml#/components/schemas/IvoaNameValueMap'
             labels:
               description: >-
                 A name => value map of labels to apply to the container.
                 Label names beginning with `calycopis-broker-` are reserved for the service.
-              $ref: '../../utils.yaml#/components/schemas/NameValueMap'
+              $ref: '../../utils.yaml#/components/schemas/IvoaNameValueMap'
             network:
               description: >-
                 Details of the network access available to the container.
-              $ref: '#/components/schemas/DockerNetworkSpec'
+              $ref: '#/components/schemas/IvoaDockerNetworkSpec'
 
-    DockerImageSpec:
+    IvoaDockerImageSpec:
       description: >-
         Details of the container image.
       type: object
-      title: DockerImageSpec
+      title: IvoaDockerImageSpec
       properties:
         locations:
           description: >-
@@ -117,16 +127,16 @@ components:
             The digest is generated as a sha256 checksum when the image is built.
             The digest can be used to verify the contents of an image.
         platform:
-          $ref: '#/components/schemas/DockerPlatformSpec'
+          $ref: '#/components/schemas/IvoaDockerPlatformSpec'
 
-    DockerPlatformSpec:
+    IvoaDockerPlatformSpec:
       description: >-
         Details of the platform the container image is built for.
         Debatable whether we need to have this here.
         The information will be in the container, and the platform will probably need to check it anyway to make sure.
         So why have the duplicate information ?
       type: object
-      title: DockerPlatformSpec
+      title: IvoaDockerPlatformSpec
       properties:
         architecture:
           type: string
@@ -141,33 +151,33 @@ components:
             The operating system the image is built for.
             The default is `linux`.
 
-    DockerNetworkSpec:
+    IvoaDockerNetworkSpec:
       description: >-
         Details of the network access available to the container.
       type: object
-      title: DockerNetworkSpec
+      title: IvoaDockerNetworkSpec
       properties:
         ports:
           description: >-
             An array of network ports to publish.
           type: array
           items:
-            $ref: '#/components/schemas/DockerNetworkPort'
+            $ref: '#/components/schemas/IvoaDockerNetworkPort'
 
-    DockerNetworkPort:
+    IvoaDockerNetworkPort:
       description: >-
         Details of a network port on the container made available for connection from outside.
       type: object
-      title: DockerNetworkPort
+      title: IvoaDockerNetworkPort
       properties:
         access:
           type: boolean
           description: >-
             A flag to indicate whether this port should be listed in the access methods for the execution.
         internal:
-          $ref: '#/components/schemas/DockerInternalPort'
+          $ref: '#/components/schemas/IvoaDockerInternalPort'
         external:
-          $ref: '#/components/schemas/DockerExternalPort'
+          $ref: '#/components/schemas/IvoaDockerExternalPort'
         protocol:
           type: string
           description: >-
@@ -180,13 +190,13 @@ components:
           description: >-
             The path component of an access URL.
             This should be defined as part of the description of the executable supplied by the client.
-            This can be used to provide the path of a notebook within a JupyterNotebook container.
+            This can be used to provide the path of a notebook within an IvoaJupyterNotebook container.
 
-    DockerInternalPort:
+    IvoaDockerInternalPort:
       description: >-
         Details of an internal network port on a container.
       type: object
-      title: DockerInternalPort
+      title: IvoaDockerInternalPort
       properties:
         port:
           type: integer
@@ -195,11 +205,11 @@ components:
             The port number on the container to publish.
             This should be defined as part of the description of the executable.
 
-    DockerExternalPort:
+    IvoaDockerExternalPort:
       description: >-
         Details of an external network port accessible from outside.
       type: object
-      title: DockerExternalPort
+      title: IvoaDockerExternalPort
       properties:
         port:
           type: integer

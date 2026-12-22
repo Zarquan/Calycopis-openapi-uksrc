@@ -28,6 +28,16 @@
 #       "value": 5,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-22T15:39:25/2026-12-22T15:43:12",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 10,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -49,29 +59,29 @@ info:
 components:
   schemas:
 
-    SimpleComputeResource:
+    IvoaSimpleComputeResource:
       type: object
-      title: SimpleComputeResource
+      title: IvoaSimpleComputeResource
       description: >-
         A simple compute resource.
       allOf:
-        - $ref: '../../components.yaml#/components/schemas/AbstractComputeResource'
+        - $ref: '../../components.yaml#/components/schemas/IvoaAbstractComputeResource'
         - type: object
           properties:
             cores:
-              $ref: '#/components/schemas/SimpleComputeCores'
+              $ref: '#/components/schemas/IvoaSimpleComputeCores'
             memory:
-              $ref: '#/components/schemas/SimpleComputeMemory'
+              $ref: '#/components/schemas/IvoaSimpleComputeMemory'
 
-    SimpleComputeCores:
+    IvoaSimpleComputeCores:
       description: >-
         The number of CPU cores requested by the user.
         The minimum represents the lower limit that the excution requires.
         The maximum represents the highest number of cores that the excution can use.
       type: object
-      title: SimpleComputeCores
+      title: IvoaSimpleComputeCores
 #     allOf:
-#       - $ref: '../../../utils.yaml#/components/schemas/MinMaxLong'
+#       - $ref: '../../../utils.yaml#/components/schemas/IvoaMinMaxLong'
 #       - $ref: '#/components/schemas/SimpleMinMaxLong'
 #       - type: object
       properties:
@@ -82,14 +92,14 @@ components:
           type: integer
           format: int64
 
-    SimpleComputeMemory:
+    IvoaSimpleComputeMemory:
       description: >-
         The amount of memory requested by the user.
         The minimum represents the lower limit that the excution requires.
         The maximum represents the highest amount of memory that the excution can use.
         All values are given in multiples of 'GiB'.
       type: object
-      title: SimpleComputeMemory
+      title: IvoaSimpleComputeMemory
       properties:
         min:
           type: integer

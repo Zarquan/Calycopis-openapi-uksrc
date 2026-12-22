@@ -46,6 +46,16 @@
 #       "value": 1,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-22T15:39:25/2026-12-22T15:43:12",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 10,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -60,11 +70,11 @@ from uuid import UUID
 from calycopis_openapi_client import ApiClient, ApiResponse, Configuration
 from calycopis_openapi_client.api import DefaultApi
 from calycopis_openapi_client.models import (
-    ExecutionRequest,
-    OfferSetResponse,
-    AbstractExecutionSession,
-    EnumValueUpdate,
-    SimpleExecutionSessionPhase,
+    IvoaExecutionRequest,
+    IvoaOfferSetResponse,
+    IvoaAbstractExecutionSession,
+    IvoaEnumValueUpdate,
+    IvoaSimpleExecutionSessionPhase,
 )
 
 class ExecutionBrokerClient:
@@ -104,20 +114,20 @@ class ExecutionBrokerClient:
 
     def submit_execution(
         self,
-        offer_set_request: ExecutionRequest,
+        offer_set_request: IvoaExecutionRequest,
         follow_redirect: bool = True,
-    ) -> Union[OfferSetResponse, UUID]:
+    ) -> Union[IvoaOfferSetResponse, UUID]:
         """
-        Submit an ExecutionRequest.
+        Submit an IvoaExecutionRequest.
 
         Returns:
-            - OfferSetResponse if the server responds with 200.
+            - IvoaOfferSetResponse if the server responds with 200.
             - UUID of the offerset if the server responds with 303 and
               follow_redirect is False.
-            - OfferSetResponse loaded via GET /offersets/{uuid} if the server
+            - IvoaOfferSetResponse loaded via GET /offersets/{uuid} if the server
               responds with 303 and follow_redirect is True.
         """
-        resp: ApiResponse[OfferSetResponse] = self._api.execution_request_with_http_info(
+        resp: ApiResponse[IvoaOfferSetResponse] = self._api.execution_request_with_http_info(
             offer_set_request
         )
 
@@ -143,8 +153,8 @@ class ExecutionBrokerClient:
 
     def direct_execute(
         self,
-        execution_request: ExecutionRequest,
-    ) -> AbstractExecutionSession:
+        execution_request: IvoaExecutionRequest,
+    ) -> IvoaAbstractExecutionSession:
         """
         Submit a direct execution request (POST /sessions).
 
@@ -153,7 +163,7 @@ class ExecutionBrokerClient:
         and returns the session.
 
         Returns:
-            AbstractExecutionSession for the newly created session.
+            IvoaAbstractExecutionSession for the newly created session.
         """
         resp: ApiResponse = self._api.direct_execution_with_http_info(
             execution_request
@@ -182,7 +192,7 @@ class ExecutionBrokerClient:
     def get_session(
         self,
         session_uuid: UUID,
-    ) -> AbstractExecutionSession:
+    ) -> IvoaAbstractExecutionSession:
         """
         Fetch an execution session by UUID.
         """
@@ -191,18 +201,18 @@ class ExecutionBrokerClient:
     def set_session_phase(
         self,
         session_uuid: UUID,
-        phase: SimpleExecutionSessionPhase,
+        phase: IvoaSimpleExecutionSessionPhase,
         path: str = "/phase",
-    ) -> AbstractExecutionSession:
+    ) -> IvoaAbstractExecutionSession:
         """
-        Set the phase of a session via an EnumValueUpdate.
+        Set the phase of a session via an IvoaEnumValueUpdate.
 
         Args:
             session_uuid: The session identifier.
-            phase: Target SimpleExecutionSessionPhase value.
+            phase: Target IvoaSimpleExecutionSessionPhase value.
             path: The JSON path to the phase field; default assumes '/phase'.
         """
-        update = EnumValueUpdate(
+        update = IvoaEnumValueUpdate(
             kind="uri:enum-value-update",
             path=path,
             value=phase.value,
@@ -216,10 +226,10 @@ class ExecutionBrokerClient:
     def wait_for_phase(
         self,
         session_uuid: UUID,
-        target_phases: Iterable[SimpleExecutionSessionPhase],
+        target_phases: Iterable[IvoaSimpleExecutionSessionPhase],
         timeout: float = 300.0,
         interval: float = 2.0,
-    ) -> AbstractExecutionSession:
+    ) -> IvoaAbstractExecutionSession:
         """
         Poll a session until its phase is in target_phases or timeout expires.
 
@@ -232,9 +242,9 @@ class ExecutionBrokerClient:
         Raises:
             TimeoutError: If the target phase is not reached in time.
         """
-        target_set: Set[SimpleExecutionSessionPhase] = set(target_phases)
+        target_set: Set[IvoaSimpleExecutionSessionPhase] = set(target_phases)
         deadline = datetime.now(timezone.utc) + timedelta(seconds=timeout)
-        last: Optional[AbstractExecutionSession] = None
+        last: Optional[IvoaAbstractExecutionSession] = None
 
         while datetime.now(timezone.utc) < deadline:
             last = self.get_session(session_uuid)
@@ -253,15 +263,15 @@ class ExecutionBrokerClient:
         session_uuid: UUID,
         timeout: float = 900.0,
         interval: float = 5.0,
-    ) -> AbstractExecutionSession:
+    ) -> IvoaAbstractExecutionSession:
         """
         Wait until the session reaches a terminal phase:
         COMPLETED, FAILED, or CANCELLED.
         """
         terminals = {
-            SimpleExecutionSessionPhase.COMPLETED,
-            SimpleExecutionSessionPhase.FAILED,
-            SimpleExecutionSessionPhase.CANCELLED,
+            IvoaSimpleExecutionSessionPhase.COMPLETED,
+            IvoaSimpleExecutionSessionPhase.FAILED,
+            IvoaSimpleExecutionSessionPhase.CANCELLED,
         }
         return self.wait_for_phase(
             session_uuid=session_uuid,

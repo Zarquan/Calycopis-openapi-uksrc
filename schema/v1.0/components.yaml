@@ -58,6 +58,16 @@
 #       "value": 2,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-22T15:39:25/2026-12-22T15:43:12",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 19,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -81,12 +91,12 @@ components:
 
 # components.yaml
 
-    ComponentMetadata:
+    IvoaComponentMetadata:
       description: >-
         A metadata block for our components.
         This includes a name, a UUID identifier, a URL, and lists of the messages and options.
       type: object
-      title: ComponentMetadata
+      title: IvoaComponentMetadata
       properties:
         uuid:
           description: >-
@@ -123,7 +133,7 @@ components:
           xml:
             name: messages
           items:
-            $ref: './messages.yaml#/components/schemas/MessageItem'
+            $ref: './messages.yaml#/components/schemas/IvoaMessageItem'
             xml:
               name: message
         options:
@@ -133,13 +143,13 @@ components:
           xml:
             name: options
           items:
-            $ref: '#/components/schemas/AbstractOption'
+            $ref: '#/components/schemas/IvoaAbstractOption'
 
-    AbstractComponent:
+    IvoaAbstractComponent:
       description: >-
         Abstract base class for all our components.
       type: object
-      title: AbstractComponent
+      title: IvoaAbstractComponent
       properties:
         kind:
           description: >-
@@ -151,21 +161,21 @@ components:
         meta:
           description: >-
             The component metadata.
-          $ref: '#/components/schemas/ComponentMetadata'
+          $ref: '#/components/schemas/IvoaComponentMetadata'
         costs:
           description: >-
             A list of costs associated with this component.
-          $ref: './kinds/costs/abstract-cost-item.yaml#/components/schemas/AbstractCostItemList'
+          $ref: './kinds/costs/abstract-cost-item.yaml#/components/schemas/IvoaAbstractCostItemList'
         metrics:
           description: >-
             A list of metrics associated with this component.
-          $ref: './kinds/metrics/abstract-metric-item.yaml#/components/schemas/AbstractMetricItemList'
+          $ref: './kinds/metrics/abstract-metric-item.yaml#/components/schemas/IvoaAbstractMetricItemList'
 
-    LifecyclePhase:
+    IvoaLifecyclePhase:
       description: >-
         Lifecycle phase values.
       type: string
-      title: LifecyclePhase
+      title: IvoaLifecyclePhase
       enum:
             - INITIALIZING
 
@@ -179,143 +189,143 @@ components:
             - FAILED
             - CANCELLED
 
-    LifecycleDuration:
+    IvoaLifecycleDuration:
       description: >-
         A lifecycle duration.
       type: object
-      title: LifecycleDuration
+      title: IvoaLifecycleDuration
       properties:
         duration:
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
 
-    LifecycleStartDurationInstant:
+    IvoaLifecycleStartDurationInstant:
       description: >-
         A lifecycle instant and duration.
       type: object
-      title: LifecycleStartDurationInstant
+      title: IvoaLifecycleStartDurationInstant
       properties:
         start:
-          $ref: './utils.yaml#/components/schemas/ISO8601Instant'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Instant'
         duration:
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
 
-    LifecycleStartDurationInterval:
+    IvoaLifecycleStartDurationInterval:
       description: >-
         A lifecycle interval and duration.
       type: object
-      title: LifecycleStartDurationInterval
+      title: IvoaLifecycleStartDurationInterval
       properties:
         start:
-          $ref: './utils.yaml#/components/schemas/ISO8601Interval'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Interval'
         duration:
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
 
-    LifecycleDoneDurationInterval:
+    IvoaLifecycleDoneDurationInterval:
       description: >-
         A lifecycle interval and duration.
       type: object
-      title: LifecycleDoneDurationInterval
+      title: IvoaLifecycleDoneDurationInterval
       properties:
         done:
-          $ref: './utils.yaml#/components/schemas/ISO8601Interval'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Interval'
         duration:
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
 
-    LifecycleSchedule:
+    IvoaLifecycleSchedule:
       description: >-
         Lifecycle schedule.
       type: object
-      title: LifecycleSchedule
+      title: IvoaLifecycleSchedule
       properties:
         preparing:
-          $ref: '#/components/schemas/LifecycleStartDurationInstant'
+          $ref: '#/components/schemas/IvoaLifecycleStartDurationInstant'
         available:
-          $ref: '#/components/schemas/LifecycleStartDurationInterval'
+          $ref: '#/components/schemas/IvoaLifecycleStartDurationInterval'
         releasing:
-          $ref: '#/components/schemas/LifecycleStartDurationInstant'
+          $ref: '#/components/schemas/IvoaLifecycleStartDurationInstant'
 
-    LifecycleComponent:
+    IvoaLifecycleComponent:
       description: >-
         A component with a lifecycle.
       type: object
-      title: LifecycleComponent
+      title: IvoaLifecycleComponent
       properties:
         phase:
           description: >-
             The lifecycle phase.
           xml:
             name: phase
-          $ref: '#/components/schemas/LifecyclePhase'
+          $ref: '#/components/schemas/IvoaLifecyclePhase'
         schedule:
           description: >-
             The lifecycle schedule.
           xml:
             name: schedule
-          $ref: '#/components/schemas/LifecycleSchedule'
+          $ref: '#/components/schemas/IvoaLifecycleSchedule'
 
 # abstract-compute-resource.yaml
 
-    AbstractComputeResource:
+    IvoaAbstractComputeResource:
       description: >-
         Abstract base class for compute resources.
       type: object
-      title: AbstractComputeResource
+      title: IvoaAbstractComputeResource
       required:
         - kind
       discriminator:
         propertyName: kind
         mapping:
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/compute/simple-compute-resource.yaml": './kinds/compute/simple-compute-resource.yaml#/components/schemas/SimpleComputeResource'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/compute/simple-compute-resource.yaml": './kinds/compute/simple-compute-resource.yaml#/components/schemas/IvoaSimpleComputeResource'
       allOf:
-        - $ref: '#/components/schemas/AbstractComponent'
-        - $ref: '#/components/schemas/LifecycleComponent'
+        - $ref: '#/components/schemas/IvoaAbstractComponent'
+        - $ref: '#/components/schemas/IvoaLifecycleComponent'
         - type: object
           properties:
             volumes:
-              $ref: '#/components/schemas/AbstractVolumeMountList'
+              $ref: '#/components/schemas/IvoaAbstractVolumeMountList'
 
 # abstract-volume-mount.yaml
 
-    AbstractVolumeMount:
+    IvoaAbstractVolumeMount:
       description: >-
         Abstract base class for volume mounts.
       type: object
-      title: AbstractVolumeMount
+      title: IvoaAbstractVolumeMount
       required:
         - kind
       discriminator:
         propertyName: kind
         mapping:
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/volume/simple-volume-mount.yaml":    './kinds/volume/simple-volume-mount.yaml#/components/schemas/SimpleVolumeMount'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/volume/simple-volume-mount.yaml":    './kinds/volume/simple-volume-mount.yaml#/components/schemas/IvoaSimpleVolumeMount'
       allOf:
-        - $ref: '#/components/schemas/AbstractComponent'
+        - $ref: '#/components/schemas/IvoaAbstractComponent'
 
-    AbstractVolumeMountList:
+    IvoaAbstractVolumeMountList:
       description: >-
         A list of abstract volume mounts.
       type: array
-      title: AbstractVolumeMountList
+      title: IvoaAbstractVolumeMountList
       xml:
         name: volumes
       items:
-        $ref: '#/components/schemas/AbstractVolumeMount'
+        $ref: '#/components/schemas/IvoaAbstractVolumeMount'
 
 # abstract-storage-resources.yaml
 
-    AbstractStorageResource:
+    IvoaAbstractStorageResource:
       description: >-
         Abstract base class for storage resources.
       type: object
-      title: AbstractStorageResource
+      title: IvoaAbstractStorageResource
       required:
         - kind
       discriminator:
         propertyName: kind
         mapping:
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/storage/simple-storage-resource.yaml": './kinds/storage/simple-storage-resource.yaml#/components/schemas/SimpleStorageResource'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/storage/simple-storage-resource.yaml": './kinds/storage/simple-storage-resource.yaml#/components/schemas/IvoaSimpleStorageResource'
       allOf:
-        - $ref: '#/components/schemas/AbstractComponent'
-        - $ref: '#/components/schemas/LifecycleComponent'
+        - $ref: '#/components/schemas/IvoaAbstractComponent'
+        - $ref: '#/components/schemas/IvoaLifecycleComponent'
         - type: object
           properties:
             data:
@@ -323,87 +333,87 @@ components:
               items:
                 type: string
 
-    AbstractStorageResourceList:
+    IvoaAbstractStorageResourceList:
       description: >-
         A list of abstract storage resources.
       type: array
-      title: AbstractStorageResourceList
+      title: IvoaAbstractStorageResourceList
       xml:
         name: storage
       items:
-        $ref: '#/components/schemas/AbstractStorageResource'
+        $ref: '#/components/schemas/IvoaAbstractStorageResource'
 
 # abstract-data-resource.yaml
 
-    AbstractDataResource:
+    IvoaAbstractDataResource:
       description: >-
         Abstract base class for data resources.
       type: object
-      title: AbstractDataResource
+      title: IvoaAbstractDataResource
       required:
         - kind
       discriminator:
         propertyName: kind
         mapping:
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/data/simple-data-resource.yaml": './kinds/data/simple-data-resource.yaml#/components/schemas/SimpleDataResource'
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/data/S3-data-resource.yaml":     './kinds/data/S3-data-resource.yaml#/components/schemas/S3DataResource'
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/data/rucio-data-resource.yaml":  './kinds/data/rucio-data-resource.yaml#/components/schemas/RucioDataResource'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/data/simple-data-resource.yaml": './kinds/data/simple-data-resource.yaml#/components/schemas/IvoaSimpleDataResource'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/data/S3-data-resource.yaml":     './kinds/data/S3-data-resource.yaml#/components/schemas/IvoaS3DataResource'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/data/rucio-data-resource.yaml":  './kinds/data/rucio-data-resource.yaml#/components/schemas/IvoaRucioDataResource'
           "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/data/ivoa-data-resource.yaml":   './kinds/data/ivoa-data-resource.yaml#/components/schemas/IvoaDataResource'
           "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/data/skao-data-resource.yaml":   './kinds/data/skao-data-resource.yaml#/components/schemas/SkaoDataResource'
       allOf:
-        - $ref: '#/components/schemas/AbstractComponent'
-        - $ref: '#/components/schemas/LifecycleComponent'
+        - $ref: '#/components/schemas/IvoaAbstractComponent'
+        - $ref: '#/components/schemas/IvoaLifecycleComponent'
         - type: object
           properties:
             storage:
               type: string
 
-    AbstractDataResourceList:
+    IvoaAbstractDataResourceList:
       description: >-
         A list of abstract data resources.
       type: array
-      title: AbstractDataResourceList
+      title: IvoaAbstractDataResourceList
       xml:
         name: data
       items:
-        $ref: '#/components/schemas/AbstractDataResource'
+        $ref: '#/components/schemas/IvoaAbstractDataResource'
 
 # abstract-executable.yaml
 
-    AbstractExecutable:
+    IvoaAbstractExecutable:
       description: Abstract base class for executables.
       type: object
-      title: AbstractExecutable
+      title: IvoaAbstractExecutable
       required:
         - kind
       discriminator:
         propertyName: kind
         mapping:
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/executable/docker-container.yaml":      './kinds/executable/docker-container.yaml#/components/schemas/DockerContainer'
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/executable/singularity-container.yaml": './kinds/executable/singularity-container.yaml#/components/schemas/SingularityContainer'
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/executable/jupyter-notebook.yaml":      './kinds/executable/jupyter-notebook.yaml#/components/schemas/JupyterNotebook'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/executable/docker-container.yaml":      './kinds/executable/docker-container.yaml#/components/schemas/IvoaDockerContainer'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/executable/singularity-container.yaml": './kinds/executable/singularity-container.yaml#/components/schemas/IvoaSingularityContainer'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/executable/jupyter-notebook.yaml":      './kinds/executable/jupyter-notebook.yaml#/components/schemas/IvoaJupyterNotebook'
       allOf:
-        - $ref: '#/components/schemas/AbstractComponent'
-        - $ref: '#/components/schemas/LifecycleComponent'
+        - $ref: '#/components/schemas/IvoaAbstractComponent'
+        - $ref: '#/components/schemas/IvoaLifecycleComponent'
 
 # update-options.yaml
 
-    AbstractOption:
+    IvoaAbstractOption:
       description: >-
         Abstract base class for describing options.
         This includes the `type` discriminator and the target `path` to update.
       type: object
-      title: AbstractOption
+      title: IvoaAbstractOption
       required:
         - kind
         - path
       discriminator:
         propertyName: kind
         mapping:
-          "uri:string-value-option":  '#/components/schemas/StringValueOption'
-          "uri:enum-value-option":    '#/components/schemas/EnumValueOption'
-          "uri:integer-value-option": '#/components/schemas/IntegerValueOption'
-          "uri:integer-delta-option": '#/components/schemas/IntegerDeltaOption'
+          "uri:string-value-option":  '#/components/schemas/IvoaStringValueOption'
+          "uri:enum-value-option":    '#/components/schemas/IvoaEnumValueOption'
+          "uri:integer-value-option": '#/components/schemas/IvoaIntegerValueOption'
+          "uri:integer-delta-option": '#/components/schemas/IvoaIntegerDeltaOption'
       properties:
         kind:
           description: >-
@@ -418,14 +428,14 @@ components:
           xml:
             attribute: false
 
-    StringValueOption:
+    IvoaStringValueOption:
       description: >-
         A simple string value option.
         This option enables the client to set a string value pointed to by the path.
       type: object
-      title: StringValueOption
+      title: IvoaStringValueOption
       allOf:
-        - $ref: '#/components/schemas/AbstractOption'
+        - $ref: '#/components/schemas/IvoaAbstractOption'
         - type: object
           properties:
             pattern:
@@ -433,16 +443,16 @@ components:
                 A regular expression pattern restricting the value.
               type: string
 
-    EnumValueOption:
+    IvoaEnumValueOption:
       description: >-
         A simple enum value option.
         This option enables the client to set an enum value pointed to by the path.
       type: object
-      title: EnumValueOption
+      title: IvoaEnumValueOption
       required:
         - values
       allOf:
-        - $ref: '#/components/schemas/AbstractOption'
+        - $ref: '#/components/schemas/IvoaAbstractOption'
         - type: object
           properties:
             values:
@@ -452,14 +462,14 @@ components:
               items:
                 type: string
 
-    IntegerValueOption:
+    IvoaIntegerValueOption:
       description: >-
         A simple integer value option.
         This option enables the client to set an integer value pointed to by the path.
       type: object
-      title: IntegerValueOption
+      title: IvoaIntegerValueOption
       allOf:
-        - $ref: '#/components/schemas/AbstractOption'
+        - $ref: '#/components/schemas/IvoaAbstractOption'
         - type: object
           properties:
             min:
@@ -480,14 +490,14 @@ components:
                 update if they need to.
               type: string
 
-    IntegerDeltaOption:
+    IvoaIntegerDeltaOption:
       description: >-
         A simple integer delta option.
         This option enables the client to increment or decrement an integer value pointed to by the path.
       type: object
-      title: IntegerDeltaOption
+      title: IvoaIntegerDeltaOption
       allOf:
-        - $ref: '#/components/schemas/AbstractOption'
+        - $ref: '#/components/schemas/IvoaAbstractOption'
         - type: object
           properties:
             min:
@@ -510,22 +520,22 @@ components:
 
 # update-actions.yaml
 
-    AbstractUpdate:
+    IvoaAbstractUpdate:
       description: >-
         Abstract base class for updates.
         This includes the `type` discriminator and the target `path` to update.
       type: object
-      title: AbstractUpdate
+      title: IvoaAbstractUpdate
       required:
         - kind
         - path
       discriminator:
         propertyName: kind
         mapping:
-          "uri:string-value-update":  '#/components/schemas/StringValueUpdate'
-          "uri:enum-value-update":    '#/components/schemas/EnumValueUpdate'
-          "uri:integer-value-update": '#/components/schemas/IntegerValueUpdate'
-          "uri:integer-delta-update": '#/components/schemas/IntegerDeltaUpdate'
+          "uri:string-value-update":  '#/components/schemas/IvoaStringValueUpdate'
+          "uri:enum-value-update":    '#/components/schemas/IvoaEnumValueUpdate'
+          "uri:integer-value-update": '#/components/schemas/IvoaIntegerValueUpdate'
+          "uri:integer-delta-update": '#/components/schemas/IvoaIntegerDeltaUpdate'
       properties:
         kind:
           description: >-
@@ -540,15 +550,15 @@ components:
           xml:
             attribute: false
 
-    StringValueUpdate:
+    IvoaStringValueUpdate:
       description: >-
         A simple string value update.
       type: object
-      title: StringValueUpdate
+      title: IvoaStringValueUpdate
       required:
         - value
       allOf:
-        - $ref: '#/components/schemas/AbstractUpdate'
+        - $ref: '#/components/schemas/IvoaAbstractUpdate'
         - type: object
           properties:
             value:
@@ -556,15 +566,15 @@ components:
                 The string value to use.
               type: string
 
-    EnumValueUpdate:
+    IvoaEnumValueUpdate:
       description: >-
         A simple enum value update.
       type: object
-      title: EnumValueUpdate
+      title: IvoaEnumValueUpdate
       required:
         - value
       allOf:
-        - $ref: '#/components/schemas/AbstractUpdate'
+        - $ref: '#/components/schemas/IvoaAbstractUpdate'
         - type: object
           properties:
             value:
@@ -572,15 +582,15 @@ components:
                 The enum value to use.
               type: string
 
-    IntegerValueUpdate:
+    IvoaIntegerValueUpdate:
       description: >-
         A simple integer value update.
       type: object
-      title: IntegerValueUpdate
+      title: IvoaIntegerValueUpdate
       required:
         - value
       allOf:
-        - $ref: '#/components/schemas/AbstractUpdate'
+        - $ref: '#/components/schemas/IvoaAbstractUpdate'
         - type: object
           properties:
             value:
@@ -593,16 +603,16 @@ components:
                 The units to use for the value.
               type: string
 
-    IntegerDeltaUpdate:
+    IvoaIntegerDeltaUpdate:
       description: >-
         A simple integer delta update.
         This increments or decrements the target value by the specified amount.
       type: object
-      title: IntegerDeltaUpdate
+      title: IvoaIntegerDeltaUpdate
       required:
         - delta
       allOf:
-        - $ref: '#/components/schemas/AbstractUpdate'
+        - $ref: '#/components/schemas/IvoaAbstractUpdate'
         - type: object
           properties:
             delta:
@@ -617,13 +627,13 @@ components:
 
     # TODO Move this to utils ?
     # TODO Remove this - not used.
-    MinMaxDuration:
+    IvoaMinMaxDuration:
       description: >-
         A duration time block describing how long the execution will take.
         The max and min values are expressed as ISO 8601 time durations.
         See https://en.wikipedia.org/wiki/ISO_8601#Durations
       type: object
-      title: MinMaxDuration
+      title: IvoaMinMaxDuration
       xml:
         name: duration
       properties:
@@ -634,43 +644,43 @@ components:
 
 # abstract-session.yaml
 
-    AbstractExecutionSession:
+    IvoaAbstractExecutionSession:
       description: >-
         Abstract base class for execution sessions.
       type: object
-      title: AbstractExecutionSession
+      title: IvoaAbstractExecutionSession
       required:
         - kind
       discriminator:
         propertyName: kind
         mapping:
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/session/simple-execution-session.yaml":    '#/components/schemas/SimpleExecutionSession'
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/session/scheduled-execution-session.yaml": '#/components/schemas/ScheduledExecutionSession'
-         #"https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/session/simple-execution-session.yaml":    './kinds/session/simple-execution-session.yaml#/components/schemas/SimpleExecutionSession'
-         #"https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/session/scheduled-execution-session.yaml": './kinds/session/scheduled-execution-session.yaml#/components/schemas/ScheduledExecutionSession'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/session/simple-execution-session.yaml":    '#/components/schemas/IvoaSimpleExecutionSession'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/session/scheduled-execution-session.yaml": '#/components/schemas/IvoaScheduledExecutionSession'
+         #"https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/session/simple-execution-session.yaml":    './kinds/session/simple-execution-session.yaml#/components/schemas/IvoaSimpleExecutionSession'
+         #"https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/session/scheduled-execution-session.yaml": './kinds/session/scheduled-execution-session.yaml#/components/schemas/IvoaScheduledExecutionSession'
       allOf:
-        - $ref: '#/components/schemas/AbstractComponent'
+        - $ref: '#/components/schemas/IvoaAbstractComponent'
 
-    SimpleExecutionComponents:
+    IvoaSimpleExecutionComponents:
       description: >-
         The combination of an executable and the compute, storage, and data resources it needs.
       type: object
-      title: SimpleExecutionComponents
+      title: IvoaSimpleExecutionComponents
       properties:
         executable:
-          $ref: '#/components/schemas/AbstractExecutable'
+          $ref: '#/components/schemas/IvoaAbstractExecutable'
         compute:
-          $ref: '#/components/schemas/AbstractComputeResource'
+          $ref: '#/components/schemas/IvoaAbstractComputeResource'
         storage:
-          $ref: '#/components/schemas/AbstractStorageResourceList'
+          $ref: '#/components/schemas/IvoaAbstractStorageResourceList'
         data:
-          $ref: '#/components/schemas/AbstractDataResourceList'
+          $ref: '#/components/schemas/IvoaAbstractDataResourceList'
 
-    SimpleExecutionSessionPhase:
+    IvoaSimpleExecutionSessionPhase:
       description: >-
         The Execution Session phase.
       type: string
-      title: SimpleExecutionSessionPhase
+      title: IvoaSimpleExecutionSessionPhase
       enum:
         - INITIAL
         - OFFERED
@@ -690,11 +700,11 @@ components:
 
     # TODO Expand this with an abstract base class and kind discriminator.
     # TODO Add nems, descriptions and logos to the derived classes.
-    SimpleSessionConnector:
+    IvoaSimpleSessionConnector:
       description: |
         A connector to interact with the session.
       type: object
-      title: SimpleSessionConnector
+      title: IvoaSimpleSessionConnector
       properties:
         kind:
           type: string
@@ -718,29 +728,29 @@ components:
           description: >-
             The access connector URL.
 
-    SimpleSessionConnectorList:
+    IvoaSimpleSessionConnectorList:
       description: >-
         A list of connection endpoints.
       type: array
-      title: SimpleSessionConnectorList
+      title: IvoaSimpleSessionConnectorList
       xml:
         name: connector
       items:
-        $ref: '#/components/schemas/SimpleSessionConnector'
+        $ref: '#/components/schemas/IvoaSimpleSessionConnector'
 
-    SimpleExecutionSession:
+    IvoaSimpleExecutionSession:
       description: >-
         A simple execution session.
       type: object
-      title: SimpleExecutionSession
+      title: IvoaSimpleExecutionSession
       xml:
         name: execution
       allOf:
-        - $ref: '#/components/schemas/AbstractExecutionSession'
+        - $ref: '#/components/schemas/IvoaAbstractExecutionSession'
         - type: object
           properties:
             phase:
-              $ref: '#/components/schemas/SimpleExecutionSessionPhase'
+              $ref: '#/components/schemas/IvoaSimpleExecutionSessionPhase'
             expires:
               description: >-
                 The date and time when this offer expires.
@@ -749,157 +759,157 @@ components:
                 name: expires
               type: string
               format: date-time
-        - $ref: '#/components/schemas/SimpleExecutionComponents'
+        - $ref: '#/components/schemas/IvoaSimpleExecutionComponents'
         - type: object
           properties:
             connectors:
               description: >-
                 A list of connectors to interact with the session.
-              $ref: '#/components/schemas/SimpleSessionConnectorList'
+              $ref: '#/components/schemas/IvoaSimpleSessionConnectorList'
 
-    ScheduleDuration:
+    IvoaScheduleDuration:
       type: object
-      title: ScheduleDuration
+      title: IvoaScheduleDuration
       description: >-
         A schedule duration.
       properties:
         duration:
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
 
-    ScheduleStartDurationInstant:
+    IvoaScheduleStartDurationInstant:
       type: object
-      title: ScheduleStartDurationInstant
+      title: IvoaScheduleStartDurationInstant
       description: >-
         A schedule instant and duration.
       properties:
         start:
-          $ref: './utils.yaml#/components/schemas/ISO8601Instant'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Instant'
         duration:
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
 
-    ScheduleStartDurationInterval:
+    IvoaScheduleStartDurationInterval:
       type: object
-      title: ScheduleStartDurationInterval
+      title: IvoaScheduleStartDurationInterval
       description: >-
         A schedule interval and duration.
       properties:
         start:
-          $ref: './utils.yaml#/components/schemas/ISO8601Interval'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Interval'
         duration:
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
 
-    ScheduleDoneDurationInterval:
+    IvoaScheduleDoneDurationInterval:
       type: object
-      title: ScheduleDoneDurationInterval
+      title: IvoaScheduleDoneDurationInterval
       description: >-
         A schedule interval and duration.
       properties:
         done:
-          $ref: './utils.yaml#/components/schemas/ISO8601Interval'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Interval'
         duration:
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
 
-    ScheduledExecutionSchedule:
+    IvoaScheduledExecutionSchedule:
       type: object
-      title: ScheduledExecutionSchedule
+      title: IvoaScheduledExecutionSchedule
       description: >-
         An Execution Session schedule.
       properties:
         preparing:
-          $ref: '#/components/schemas/ScheduleStartDurationInstant'
+          $ref: '#/components/schemas/IvoaScheduleStartDurationInstant'
         available:
-          $ref: '#/components/schemas/ScheduleStartDurationInterval'
+          $ref: '#/components/schemas/IvoaScheduleStartDurationInterval'
         releasing:
-          $ref: '#/components/schemas/ScheduleStartDurationInstant'
+          $ref: '#/components/schemas/IvoaScheduleStartDurationInstant'
 
-    ScheduledExecutionSession:
+    IvoaScheduledExecutionSession:
       type: object
-      title: ScheduledExecutionSession
+      title: IvoaScheduledExecutionSession
       description: >-
         A scheduled execution session.
       allOf:
-        - $ref: '#/components/schemas/SimpleExecutionSession'
+        - $ref: '#/components/schemas/IvoaSimpleExecutionSession'
         - type: object
           properties:
             schedule:
-              $ref: '#/components/schemas/ScheduledExecutionSchedule'
+              $ref: '#/components/schemas/IvoaScheduledExecutionSchedule'
 
 # offersets.yaml
 
-    RequestedScheduleItem:
+    IvoaRequestedScheduleItem:
       description: >-
         The requested schedule.
       type: object
-      title: RequestedScheduleItem
+      title: IvoaRequestedScheduleItem
       properties:
         duration:
           description: >-
             The requested duration.
-          $ref: './utils.yaml#/components/schemas/ISO8601Duration'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Duration'
         start:
           description: >-
             The requested start interval.
-          $ref: './utils.yaml#/components/schemas/ISO8601Interval'
+          $ref: './utils.yaml#/components/schemas/IvoaISO8601Interval'
 
-    RequestedScheduleBlock:
+    IvoaRequestedScheduleBlock:
       description: >-
         The requested schedule.
       type: object
-      title: RequestedScheduleBlock
+      title: IvoaRequestedScheduleBlock
       properties:
         requested:
-          $ref: '#/components/schemas/RequestedScheduleItem'
+          $ref: '#/components/schemas/IvoaRequestedScheduleItem'
 
-    ExecutionRequestComponents:
+    IvoaExecutionRequestComponents:
       description: >-
         The combination of an executable and the compute, storage, and data resources it needs.
       type: object
       title: ExecutionComponents
       properties:
         executable:
-          $ref: '#/components/schemas/AbstractExecutable'
+          $ref: '#/components/schemas/IvoaAbstractExecutable'
         compute:
-          $ref: '#/components/schemas/AbstractComputeResource'
+          $ref: '#/components/schemas/IvoaAbstractComputeResource'
         storage:
-          $ref: '#/components/schemas/AbstractStorageResourceList'
+          $ref: '#/components/schemas/IvoaAbstractStorageResourceList'
         data:
-          $ref: '#/components/schemas/AbstractDataResourceList'
+          $ref: '#/components/schemas/IvoaAbstractDataResourceList'
 
-    ExecutionRequest:
+    IvoaExecutionRequest:
       description: >-
         A request for a set of offers for an execution.
       type: object
-      title: ExecutionRequest
+      title: IvoaExecutionRequest
       xml:
         name: offers-request
       allOf:
-        - $ref: '#/components/schemas/ExecutionRequestComponents'
-       #- $ref: './kinds/session/simple-execution-session.yaml#/components/schemas/SimpleExecutionComponents'
+        - $ref: '#/components/schemas/IvoaExecutionRequestComponents'
+       #- $ref: './kinds/session/simple-execution-session.yaml#/components/schemas/IvoaSimpleExecutionComponents'
         - type: object
           properties:
             schedule:
               xml:
                 name: schedule
-              $ref: '#/components/schemas/RequestedScheduleBlock'
+              $ref: '#/components/schemas/IvoaRequestedScheduleBlock'
             costs:
               description: >-
                 A list of cost constraints for this request.
-              $ref: './kinds/costs/abstract-cost-item.yaml#/components/schemas/AbstractCostItemList'
+              $ref: './kinds/costs/abstract-cost-item.yaml#/components/schemas/IvoaAbstractCostItemList'
             metrics:
               description: >-
                 A list of metric requirements for this request.
-              $ref: './kinds/metrics/abstract-metric-item.yaml#/components/schemas/AbstractMetricItemList'
+              $ref: './kinds/metrics/abstract-metric-item.yaml#/components/schemas/IvoaAbstractMetricItemList'
 
-    OfferSetResponse:
+    IvoaOfferSetResponse:
       description: >-
         A set of executions offered in response to a request,
         including a uuid, href, and an expiry date for the set.
       type: object
-      title: OfferSetResponse
+      title: IvoaOfferSetResponse
       xml:
         name: offers-response
       allOf:
-        - $ref: '#/components/schemas/AbstractComponent'
+        - $ref: '#/components/schemas/IvoaAbstractComponent'
         - type: object
           properties:
             result:
@@ -924,11 +934,11 @@ components:
                 name: offers
                 wrapped: true
               items:
-                $ref: '#/components/schemas/AbstractExecutionSession'
+                $ref: '#/components/schemas/IvoaAbstractExecutionSession'
                 xml:
                   name: execution
 
-    ProblemDetails:
+    IvoaProblemDetails:
       description: >-
         An RFC 9457 problem details object, used for error responses.
         The standard members describe the problem type and this occurrence
@@ -936,7 +946,7 @@ components:
         structured diagnostic messages, and additional members are allowed
         as RFC 9457 extensions.
       type: object
-      title: ProblemDetails
+      title: IvoaProblemDetails
       xml:
         name: problem
       properties:
@@ -980,7 +990,7 @@ components:
           xml:
             name: messages
           items:
-            $ref: './messages.yaml#/components/schemas/MessageItem'
+            $ref: './messages.yaml#/components/schemas/IvoaMessageItem'
             xml:
               name: message
       additionalProperties: true

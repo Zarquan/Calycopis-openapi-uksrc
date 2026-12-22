@@ -38,6 +38,16 @@
 #       "value": 1,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-22T15:39:25/2026-12-22T15:43:12",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 7,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -61,25 +71,25 @@ from __future__ import annotations
 from pydantic import Field, StrictStr
 
 from calycopis_openapi_client.models import (
-    DockerContainer as _DockerContainer,
-    SingularityContainer as _SingularityContainer,
-    JupyterNotebook as _JupyterNotebook,
-    SimpleComputeResource as _SimpleComputeResource,
-    SimpleStorageResource as _SimpleStorageResource,
-    SimpleVolumeMount as _SimpleVolumeMount,
-    SimpleDataResource as _SimpleDataResource,
-    S3DataResource as _S3DataResource,
+    IvoaDockerContainer as _DockerContainer,
+    IvoaSingularityContainer as _SingularityContainer,
+    IvoaJupyterNotebook as _JupyterNotebook,
+    IvoaSimpleComputeResource as _SimpleComputeResource,
+    IvoaSimpleStorageResource as _SimpleStorageResource,
+    IvoaSimpleVolumeMount as _SimpleVolumeMount,
+    IvoaSimpleDataResource as _SimpleDataResource,
+    IvoaS3DataResource as _S3DataResource,
     IvoaDataResource as _IvoaDataResource,
-    RucioDataResource as _RucioDataResource,
+    IvoaRucioDataResource as _RucioDataResource,
     SkaoDataResource as _SkaoDataResource,
-    StringValueOption as _StringValueOption,
-    EnumValueOption as _EnumValueOption,
-    IntegerValueOption as _IntegerValueOption,
-    IntegerDeltaOption as _IntegerDeltaOption,
-    StringValueUpdate as _StringValueUpdate,
-    EnumValueUpdate as _EnumValueUpdate,
-    IntegerValueUpdate as _IntegerValueUpdate,
-    IntegerDeltaUpdate as _IntegerDeltaUpdate,
+    IvoaStringValueOption as _StringValueOption,
+    IvoaEnumValueOption as _EnumValueOption,
+    IvoaIntegerValueOption as _IntegerValueOption,
+    IvoaIntegerDeltaOption as _IntegerDeltaOption,
+    IvoaStringValueUpdate as _StringValueUpdate,
+    IvoaEnumValueUpdate as _EnumValueUpdate,
+    IvoaIntegerValueUpdate as _IntegerValueUpdate,
+    IvoaIntegerDeltaUpdate as _IntegerDeltaUpdate,
 )
 
 _KIND_BASE = "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds"
