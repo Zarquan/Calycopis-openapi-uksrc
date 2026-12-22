@@ -1,7 +1,7 @@
 #
 # <meta:header>
 #   <meta:licence>
-#     Copyright (c) 2025, Manchester University (http://www.manchester.ac.uk/)
+#     Copyright (c) 2026, Manchester University (http://www.manchester.ac.uk/)
 #
 #     This work is made available under the Creative Commons
 #     Attribution-ShareAlike 4.0 International licence.
@@ -18,13 +18,23 @@
 #       "value": 5,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-22T15:39:25/2026-12-22T15:44:43",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 8,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
 
 openapi: 3.1.0
 info:
-  title: RucioDataResource
+  title: IvoaRucioDataResource
   version: "1.0"
   summary: A data resource in a Rucio storage system
   description: >-
@@ -39,21 +49,21 @@ info:
 components:
   schemas:
 
-    RucioDataResource:
+    IvoaRucioDataResource:
       type: object
-      title: RucioDataResource
+      title: IvoaRucioDataResource
       description: >-
         Metadata describing a data resource in a Rucio storage system.
       allOf:
-        - $ref: '../../components.yaml#/components/schemas/AbstractDataResource'
+        - $ref: '../../components.yaml#/components/schemas/IvoaAbstractDataResource'
         - type: object
           properties:
             rucio:
-              $ref: '#/components/schemas/RucioDataResourceBlock'
+              $ref: '#/components/schemas/IvoaRucioDataResourceBlock'
 
-    RucioDataResourceBlock:
+    IvoaRucioDataResourceBlock:
       type: object
-      title: RucioDataResourceBlock
+      title: IvoaRucioDataResourceBlock
       description: >-
         A reusable block describing a data resource in a Rucio storage system.
       properties:
@@ -78,9 +88,9 @@ components:
             - "CONTAINER"
             - "DATASET"
 
-    RucioReplicaBlock:
+    IvoaRucioReplicaBlock:
       type: object
-      title: RucioReplicaBlock
+      title: IvoaRucioReplicaBlock
       description: >-
         A reusable block describing a Rucio replica.
       properties:

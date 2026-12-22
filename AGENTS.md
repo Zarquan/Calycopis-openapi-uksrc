@@ -41,6 +41,16 @@
         "value": 5,
         "units": "%"
         }
+      },
+      {
+      "interval": "2026-12-22T15:39:25/2026-12-22T15:43:12",
+      "name": "@deepseek-ai/dsh",
+      "version": "0.2.2-rc.5",
+      "model": "deepseek-v4.1-flash-1017",
+      "contribution": {
+        "value": 7,
+        "units": "%"
+        }
       }
     ]
 -->
@@ -65,8 +75,8 @@ web service (formerly known as Calycopis-schema).
 * `schema/v1.0/` - The source OpenAPI 3.1.0 schema files.
   * `execution-broker.yaml` - Top-level schema entry point defining the web-service API paths.
   * `components.yaml` - Shared component definitions (execution requests, sessions, options, updates, etc.).
-  * `messages.yaml` - Message types used in responses (`MessageItem`, `MessageList`).
-  * `utils.yaml` - Reusable utility types (`NameValueMap`, `ISO8601*`, `MinMax*`, `ComputeUnitsEnum`).
+  * `messages.yaml` - Message types used in responses (`IvoaMessageItem`, `IvoaMessageList`).
+  * `utils.yaml` - Reusable utility types (`IvoaNameValueMap`, `IvoaISO8601*`, `IvoaMinMax*`, `IvoaComputeUnitsEnum`).
   * `kinds/` - Concrete resource kind schemas, organised by category (compute, costs, data, executable, metrics, storage, volume).
 * `isobeon/` - The schema pre-processor (Python, git submodule). Resolves `$ref` references and produces a single merged YAML file.
 * `bin/` - Shell scripts for building the schema and all generated packages.
@@ -124,11 +134,11 @@ The web-service API (OpenAPI 3.1.0) exposes the following paths. Each endpoint
 accepts and returns JSON, XML, and YAML content. Error responses are always RFC
 9457 `application/problem+json` problem details documents.
 
-* `POST /requests` - Submit an execution request; either redirects (303) to the created offer-set or returns the `OfferSetResponse` (200).
-* `POST /direct` - Submit a direct execution request that skips the offer process; redirects (303) to the created session or returns an `AbstractExecutionSession` (200). A rejected request returns `400` `ProblemDetails` with type `urn:ivoa:calycopis:error:execution-rejected` and the failed session's diagnostics in the `messages` extension member.
+* `POST /requests` - Submit an execution request; either redirects (303) to the created offer-set or returns the `IvoaOfferSetResponse` (200).
+* `POST /direct` - Submit a direct execution request that skips the offer process; redirects (303) to the created session or returns an `IvoaAbstractExecutionSession` (200). A rejected request returns `400` `IvoaProblemDetails` with type `urn:ivoa:calycopis:error:execution-rejected` and the failed session's diagnostics in the `messages` extension member.
 * `GET /offersets/{uuid}` - Retrieve an offer-set.
 * `GET /sessions/{uuid}` - Retrieve an execution session.
-* `POST /sessions/{uuid}` - Update an execution session (e.g. change phase via an `AbstractUpdate`).
+* `POST /sessions/{uuid}` - Update an execution session (e.g. change phase via an `IvoaAbstractUpdate`).
 
 ## Prerequisites
 
@@ -159,11 +169,11 @@ source bin/versions.sh config.yaml
 
 With the current `config.yaml` this sets:
 
-* `CALYCOPIS_OPENAPI_SCHEMA_VERSION` - the schema version (`1.0.10`)
+* `CALYCOPIS_OPENAPI_SCHEMA_VERSION` - the schema version (`1.0.11`)
 * `CALYCOPIS_OPENAPI_SCHEMA_PATH` - the schema path (`v1.0`)
-* `CALYCOPIS_OPENAPI_SCHEMA_FILE` - the merged schema filename (`execution-broker-1.0.10.yaml`)
-* `CALYCOPIS_OPENAPI_SPRING_VERSION` - the Java package version (`1.0.10-SNAPSHOT`)
-* `CALYCOPIS_OPENAPI_PYTHON_VERSION` - the Python package version (`1.0.10.dev0`)
+* `CALYCOPIS_OPENAPI_SCHEMA_FILE` - the merged schema filename (`execution-broker-1.0.11.yaml`)
+* `CALYCOPIS_OPENAPI_SPRING_VERSION` - the Java package version (`1.0.11-SNAPSHOT`)
+* `CALYCOPIS_OPENAPI_PYTHON_VERSION` - the Python package version (`1.0.11.dev0`)
 
 When run inside a GitHub Actions job it also writes these values to `GITHUB_ENV`.
 
@@ -181,7 +191,7 @@ This is equivalent to:
 ```
 python isobeon/schema-processor.py \
     schema/v1.0/execution-broker.yaml \
-    /tmp/execution-broker-1.0.10.yaml
+    /tmp/execution-broker-1.0.11.yaml
 ```
 
 ### Step 4: Build and install the Java Spring server package
@@ -202,8 +212,8 @@ This is equivalent to:
 ```
 pushd codegen/java/spring/
 ./mvnw \
-    -Drevision=1.0.10-SNAPSHOT \
-    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.10.yaml \
+    -Drevision=1.0.11-SNAPSHOT \
+    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.11.yaml \
     clean install
 popd
 ```
@@ -225,8 +235,8 @@ This is equivalent to:
 ```
 pushd codegen/java/client/
 ./mvnw \
-    -Drevision=1.0.10-SNAPSHOT \
-    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.10.yaml \
+    -Drevision=1.0.11-SNAPSHOT \
+    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.11.yaml \
     clean install
 popd
 ```
@@ -246,8 +256,8 @@ This is equivalent to:
 ```
 pushd codegen/python/client/
 ./mvnw \
-    -Drevision=1.0.10.dev0 \
-    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.10.yaml \
+    -Drevision=1.0.11.dev0 \
+    -Dcalycopis.schema.file=/tmp/execution-broker-1.0.11.yaml \
     clean generate-sources
 popd
 
@@ -286,9 +296,9 @@ pip install codegen/python/client/target/dist/*.whl
 
 All versions are defined explicitly in `config.yaml`:
 
-* `openapi.schema.version` - the OpenAPI schema version (currently `1.0.10`).
-* `openapi.spring.version` - the Java Spring and Java client package version (currently `1.0.10-SNAPSHOT`).
-* `openapi.python.version` - the Python client package version (currently `1.0.10.dev0`).
+* `openapi.schema.version` - the OpenAPI schema version (currently `1.0.11`).
+* `openapi.spring.version` - the Java Spring and Java client package version (currently `1.0.11-SNAPSHOT`).
+* `openapi.python.version` - the Python client package version (currently `1.0.11.dev0`).
 
 `bin/versions.sh config.yaml` reads the file and exports the corresponding
 environment variables (`CALYCOPIS_OPENAPI_SCHEMA_VERSION`,
@@ -300,15 +310,17 @@ GitHub Actions job it also writes the values to `GITHUB_ENV`.
 
 The version is applied to:
 
-* The processed schema output filename (`execution-broker-1.0.10.yaml`)
+* The processed schema output filename (`execution-broker-1.0.11.yaml`)
 * The Maven builds via `-Drevision=...` (all three POMs)
 * The generated Python package (`packageVersion` in the POM `configOptions`)
 
 ## Code generation details
 
 All three targets use the `openapi-generator-maven-plugin` (v7.23.0) embedded in
-their Maven POM, and all generated model classes are prefixed with `Ivoa`
-(e.g. `IvoaSimpleComputeResource`).
+their Maven POM. Model class names come directly from the schema component names:
+most start with `Ivoa` (e.g. `IvoaSimpleComputeResource`), and the pre-existing
+`Ivoa*` and `Skao*` data-resource components keep their names. No generator
+model-name prefix is configured.
 
 ### Java Spring server (`calycopis-openapi-spring`)
 

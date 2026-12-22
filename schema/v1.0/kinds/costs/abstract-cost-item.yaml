@@ -21,6 +21,16 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-22T15:39:25/2026-12-22T15:43:12",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 8,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -42,18 +52,18 @@ info:
 components:
   schemas:
 
-    AbstractCostItem:
+    IvoaAbstractCostItem:
       description: >-
         An abstract base class for a cost.
       type: object
-      title: AbstractCostItem
+      title: IvoaAbstractCostItem
       required:
         - kind
       discriminator:
         propertyName: kind
         mapping:
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/costs/abstract-cost-item.yaml": '#/components/schemas/AbstractCostItem'
-          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/costs/simple-minmax-float-cost.yaml": './simple-minmax-float-cost.yaml#/components/schemas/SimpleMinMaxFloatCost'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/costs/abstract-cost-item.yaml": '#/components/schemas/IvoaAbstractCostItem'
+          "https://www.purl.org/ivoa.net/Calycopis-openapi/schema/v1.0/kinds/costs/simple-minmax-float-cost.yaml": './simple-minmax-float-cost.yaml#/components/schemas/IvoaSimpleMinMaxFloatCost'
       properties:
         kind:
           description: >-
@@ -73,14 +83,14 @@ components:
             An optional description of the cost.
           type: string
 
-    AbstractCostItemList:
+    IvoaAbstractCostItemList:
       description: >-
         A list of costs.
       type: array
-      title: AbstractCostItemList
+      title: IvoaAbstractCostItemList
       xml:
         name: costs
       items:
-        $ref: '#/components/schemas/AbstractCostItem'
+        $ref: '#/components/schemas/IvoaAbstractCostItem'
         xml:
           name: cost
